@@ -56,6 +56,10 @@ document.addEventListener("DOMContentLoaded", function () {
         list-style: none;
       }
 
+      .nav-links > li {
+        position: relative;
+      }
+
       .nav-links a {
         font-family: 'Inter', sans-serif;
         font-size: 0.8rem;
@@ -67,6 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
         transition: color 0.3s ease;
         position: relative;
         padding: 0.5rem 0;
+        display: inline-block;
       }
 
       .nav-links a::after {
@@ -93,6 +98,96 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       .nav-links a.active::after {
         width: 100%;
+      }
+
+      /* ===== COUNTRIES DROPDOWN ===== */
+      .nav-dropdown {
+        position: relative;
+      }
+
+      .nav-dropdown > a {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+
+      .nav-dropdown > a .chevron {
+        font-size: 0.6rem;
+        transition: transform 0.3s ease;
+        display: inline-block;
+      }
+
+      .nav-dropdown:hover > a .chevron {
+        transform: rotate(180deg);
+      }
+
+      /* Mega dropdown */
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+        background: #ffffff;
+        border: 1px solid rgba(184, 146, 58, 0.15);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        border-radius: 6px;
+        padding: 2rem 2.5rem;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(160px, 1fr));
+        gap: 1.8rem 2.5rem;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1);
+        z-index: 1005;
+        min-width: 900px;
+      }
+
+      .nav-dropdown:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .dropdown-col h4 {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #b8923a;
+        margin-bottom: 0.9rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid rgba(184, 146, 58, 0.2);
+        white-space: nowrap;
+      }
+
+      .dropdown-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+
+      .dropdown-col ul li a {
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        text-transform: none;
+        color: #444;
+        padding: 0.25rem 0;
+        display: block;
+      }
+
+      .dropdown-col ul li a::after {
+        display: none;
+      }
+
+      .dropdown-col ul li a:hover {
+        color: #b8923a;
+        padding-left: 4px;
       }
 
       /* ===== CTA BUTTON ===== */
@@ -170,6 +265,13 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       /* ===== RESPONSIVE ===== */
+      @media (max-width: 1100px) {
+        .dropdown-menu {
+          grid-template-columns: repeat(3, minmax(150px, 1fr));
+          min-width: 680px;
+        }
+      }
+
       @media (max-width: 900px) {
         .nav-links {
           position: fixed;
@@ -179,12 +281,14 @@ document.addEventListener("DOMContentLoaded", function () {
           height: 100vh;
           background: #ffffff;
           flex-direction: column;
-          justify-content: center;
+          justify-content: flex-start;
+          padding: 6rem 2rem 2rem;
           align-items: center;
-          gap: 2rem;
+          gap: 1.5rem;
           transition: right 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
           box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1);
           z-index: 1000;
+          overflow-y: auto;
         }
 
         .nav-links.active {
@@ -192,8 +296,53 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         .nav-links a {
-          font-size: 1.2rem;
+          font-size: 1.1rem;
           letter-spacing: 0.1em;
+        }
+
+        /* Mobile dropdown - expandable */
+        .nav-dropdown {
+          width: 100%;
+          text-align: center;
+        }
+
+        .dropdown-menu {
+          position: static;
+          transform: none;
+          opacity: 1;
+          visibility: visible;
+          box-shadow: none;
+          border: none;
+          background: transparent;
+          display: none;
+          grid-template-columns: 1fr;
+          gap: 1rem;
+          padding: 1rem 0 0;
+          min-width: auto;
+          width: 100%;
+          max-height: 55vh;
+          overflow-y: auto;
+        }
+
+        .nav-dropdown.open .dropdown-menu {
+          display: grid;
+        }
+
+        .nav-dropdown:hover .dropdown-menu {
+          transform: none;
+        }
+
+        .dropdown-col {
+          text-align: left;
+          background: #faf8f3;
+          border-radius: 6px;
+          padding: 0.9rem 1.2rem;
+        }
+
+        .dropdown-col ul {
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 0.4rem 1.2rem;
         }
 
         .nav-btn {
@@ -223,7 +372,54 @@ document.addEventListener("DOMContentLoaded", function () {
       <ul class="nav-links" id="navLinks">
         <li><a href="#home" class="active">Home</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#divisions">Divisions</a></li>
+
+        <li class="nav-dropdown" id="countriesDropdown">
+          <a href="#countries">
+            Countries <span class="chevron">▾</span>
+          </a>
+          <div class="dropdown-menu">
+            <div class="dropdown-col">
+              <h4>Saudi Arabia</h4>
+              <ul>
+                <li><a href="#saudi-real-estate">Real Estate</a></li>
+                <li><a href="#saudi-tax">Tax Services</a></li>
+                <li><a href="#saudi-hospitality">Hospitality Services</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-col">
+              <h4>Pakistan</h4>
+              <ul>
+                <li><a href="#pakistan-real-estate">Real Estate</a></li>
+                <li><a href="#pakistan-tax">Tax Services</a></li>
+                <li><a href="#pakistan-hospitality">Hospitality Services</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-col">
+              <h4>Iran</h4>
+              <ul>
+                <li><a href="#iran-real-estate">Real Estate</a></li>
+                <li><a href="#iran-tax">Tax Services</a></li>
+                <li><a href="#iran-hospitality">Hospitality Services</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-col">
+              <h4>Azerbaijan</h4>
+              <ul>
+                <li><a href="#azerbaijan-real-estate">Real Estate</a></li>
+                <li><a href="#azerbaijan-tax">Tax Services</a></li>
+                <li><a href="#azerbaijan-hospitality">Hospitality Services</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-col">
+              <h4>USA</h4>
+              <ul>
+                <li><a href="#usa-hospitality">Hospitality Services</a></li>
+                <li><a href="#usa-cab">Cab Services</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
         <li><a href="#why-us">Why Us</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -248,7 +444,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const navbar = document.getElementById('navbar');
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const navLinks = document.getElementById('navLinks');
-    const links = document.querySelectorAll('.nav-links a');
+    const links = document.querySelectorAll('.nav-links > li > a');
+    const dropdown = document.getElementById('countriesDropdown');
+    const dropdownToggle = dropdown.querySelector('> a');
 
     // Scroll Effect
     window.addEventListener('scroll', () => {
@@ -266,16 +464,33 @@ document.addEventListener("DOMContentLoaded", function () {
       document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
     });
 
+    // Toggle countries dropdown on mobile (click instead of hover)
+    dropdownToggle.addEventListener('click', (e) => {
+      if (window.innerWidth <= 900) {
+        e.preventDefault();
+        dropdown.classList.toggle('open');
+      }
+    });
+
     // Close Menu on Link Click
-    links.forEach(link => {
+    document.querySelectorAll('.nav-links a').forEach(link => {
       link.addEventListener('click', () => {
         mobileBtn.classList.remove('active');
         navLinks.classList.remove('active');
         document.body.style.overflow = '';
         
-        links.forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
+        if (!link.closest('.nav-dropdown')) {
+          links.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+        }
       });
+    });
+
+    // Close mobile dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth <= 900 && !dropdown.contains(e.target)) {
+        dropdown.classList.remove('open');
+      }
     });
   }
 });
