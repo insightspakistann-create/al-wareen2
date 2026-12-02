@@ -378,47 +378,46 @@ document.addEventListener("DOMContentLoaded", function () {
             Countries <span class="chevron">▾</span>
           </a>
           <div class="dropdown-menu">
-            <div class="dropdown-col">
-              <h4>Saudi Arabia</h4>
-              <ul>
-                <li><a href="#saudi-real-estate">Real Estate</a></li>
-                <li><a href="#saudi-tax">Tax Services</a></li>
-                <li><a href="#saudi-hospitality">Hospitality Services</a></li>
-              </ul>
-            </div>
-            <div class="dropdown-col">
-              <h4>Pakistan</h4>
-              <ul>
-                <li><a href="#pakistan-real-estate">Real Estate</a></li>
-                <li><a href="#pakistan-tax">Tax Services</a></li>
-                <li><a href="#pakistan-hospitality">Hospitality Services</a></li>
-              </ul>
-            </div>
-            <div class="dropdown-col">
-              <h4>Iran</h4>
-              <ul>
-                <li><a href="#iran-real-estate">Real Estate</a></li>
-                <li><a href="#iran-tax">Tax Services</a></li>
-                <li><a href="#iran-hospitality">Hospitality Services</a></li>
-              </ul>
-            </div>
-            <div class="dropdown-col">
-              <h4>Azerbaijan</h4>
-              <ul>
-                <li><a href="#azerbaijan-real-estate">Real Estate</a></li>
-                <li><a href="#azerbaijan-tax">Tax Services</a></li>
-                <li><a href="#azerbaijan-hospitality">Hospitality Services</a></li>
-              </ul>
-            </div>
-            <div class="dropdown-col">
-              <h4>USA</h4>
-              <ul>
-                <li><a href="#usa-hospitality">Hospitality Services</a></li>
-                <li><a href="#usa-cab">Cab Services</a></li>
-              </ul>
-            </div>
-          </div>
-        </li>
+  <div class="dropdown-col">
+    <h4>Saudi Arabia</h4>
+    <ul>
+      <li><a href="/countries/saudi-arabia/real-estate.html">Real Estate</a></li>
+      <li><a href="/countries/saudi-arabia/tax.html">Tax Services</a></li>
+      <li><a href="/countries/saudi-arabia/hospitality.html">Hospitality Services</a></li>
+    </ul>
+  </div>
+  <div class="dropdown-col">
+    <h4>Pakistan</h4>
+    <ul>
+      <li><a href="/countries/pakistan/real-estate.html">Real Estate</a></li>
+      <li><a href="/countries/pakistan/tax.html">Tax Services</a></li>
+      <li><a href="/countries/pakistan/hospitality.html">Hospitality Services</a></li>
+    </ul>
+  </div>
+  <div class="dropdown-col">
+    <h4>Iran</h4>
+    <ul>
+      <li><a href="/countries/iran/real-estate.html">Real Estate</a></li>
+      <li><a href="/countries/iran/tax.html">Tax Services</a></li>
+      <li><a href="/countries/iran/hospitality.html">Hospitality Services</a></li>
+    </ul>
+  </div>
+  <div class="dropdown-col">
+    <h4>Azerbaijan</h4>
+    <ul>
+      <li><a href="/countries/azerbaijan/real-estate.html">Real Estate</a></li>
+      <li><a href="/countries/azerbaijan/tax.html">Tax Services</a></li>
+      <li><a href="/countries/azerbaijan/hospitality.html">Hospitality Services</a></li>
+    </ul>
+  </div>
+  <div class="dropdown-col">
+    <h4>USA</h4>
+    <ul>
+      <li><a href="/countries/usa/hospitality.html">Hospitality Services</a></li>
+      <li><a href="/countries/usa/cab.html">Cab Services</a></li>
+    </ul>
+  </div>
+</div>
 
         <li><a href="/why-us.html">Why Us</a></li>
         <li><a href="/contact.html">Contact</a></li>
