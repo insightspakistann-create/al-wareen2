@@ -366,7 +366,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     <header class="navbar" id="navbar">
       <a href="index.html" class="nav-logo">
-        <img src="https://iili.io/oComGhg.png" alt="AL-WAREEN Logo">
+        <img src="https://iili.io/onBvzva.jpg" alt="AL-WAREEN Logo">
       </a>
 
       <ul class="nav-links" id="navLinks">
