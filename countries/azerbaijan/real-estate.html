@@ -1,1 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="AL-WAREEN Real Estate in Azerbaijan — premium property development, investment advisory and end-to-end real estate solutions across Baku, Ganja, Sumqayit and beyond.">
+  <title>Real Estate in Azerbaijan | AL-WAREEN</title>
+  <link rel="icon" href="https://i.postimg.cc/tgfyN2NK/site-icon.png">
 
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== GLOBAL RESET ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #faf9f6;
+      color: #0f0f0f;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10rem 6vw 6rem;
+      background: #0f0f0f;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+      opacity: 0.35;
+      z-index: -2;
+      transform: scale(1.05);
+      animation: slowZoom 20s ease-in-out infinite alternate;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,15,15,0.9) 0%, rgba(15,15,15,0.72) 60%, #faf9f6 100%);
+      z-index: -1;
+    }
+
+    @keyframes slowZoom {
+      0% { transform: scale(1.05); }
+      100% { transform: scale(1.15); }
+    }
+
+    .page-hero-content {
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s 0.2s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+    }
+
+    .page-hero-eyebrow .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #b8923a;
+      box-shadow: 0 0 15px rgba(184, 146, 58, 0.8);
+    }
+
+    .page-hero-eyebrow .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #d4b45a;
+    }
+
+    .page-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s 0.4s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+    }
+
+    .page-hero-title .gold {
+      background: linear-gradient(135deg, #d4b45a, #f0d98a, #b8923a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+      font-weight: 800;
+    }
+
+    .page-hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.8;
+      max-width: 660px;
+      margin: 0 auto;
+      font-weight: 300;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s 0.6s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      animation: fadeUp 1s 0.8s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+    }
+    .breadcrumb a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .breadcrumb a:hover { color: #d4b45a; }
+    .breadcrumb span { color: #b8923a; }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== PAGE REVEAL ===== */
+    .page-reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    .page-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== SHARED SECTION ===== */
+    .re-section {
+      position: relative;
+      padding: 7rem 6vw;
+      background: #faf9f6;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .re-section.alt { background: #ffffff; }
+
+    .re-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 4rem;
+    }
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+    .section-eyebrow .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #b8923a;
+      box-shadow: 0 0 10px rgba(184, 146, 58, 0.6);
+    }
+    .section-eyebrow .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #b8923a;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #0f0f0f;
+    }
+    .section-title .gold {
+      background: linear-gradient(135deg, #a07d2e, #d4b45a, #b8923a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: rgba(0, 0, 0, 0.6);
+      line-height: 1.75;
+      margin-top: 1rem;
+    }
+
+    /* ===== OVERVIEW ===== */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .overview-desc {
+      font-size: 1rem;
+      color: rgba(0, 0, 0, 0.6);
+      line-height: 1.85;
+      margin-bottom: 1.4rem;
+    }
+    .overview-points {
+      list-style: none;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 0;
+    }
+    .overview-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      font-size: 0.95rem;
+      color: #0f0f0f;
+      font-weight: 500;
+    }
+    .check-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      background: rgba(184, 146, 58, 0.12);
+      color: #b8923a;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      font-weight: bold;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .overview-visuals {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .overview-img-main {
+      width: 100%;
+      border-radius: 6px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+      position: relative;
+      z-index: 2;
+    }
+    .overview-img-sub {
+      position: absolute;
+      bottom: -8%;
+      right: -5%;
+      width: 55%;
+      border-radius: 6px;
+      border: 8px solid #faf9f6;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      z-index: 3;
+    }
+    .overview-frame {
+      position: absolute;
+      top: -18px; left: 10px;
+      width: 100%; height: 100%;
+      border: 2px solid #b8923a;
+      border-radius: 6px;
+      z-index: 1;
+    }
+    .overview-badge {
+      position: absolute;
+      top: 8%;
+      left: -8%;
+      background: #0f0f0f;
+      color: #fff;
+      padding: 1.5rem 2rem;
+      border-radius: 4px;
+      border-left: 4px solid #b8923a;
+      z-index: 4;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      animation: floatBadge 4s ease-in-out infinite alternate;
+    }
+    .overview-badge h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #b8923a;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .overview-badge p {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.8;
+    }
+    @keyframes floatBadge {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-12px); }
+    }
+
+    /* ===== SERVICES GRID ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .service-card {
+      position: relative;
+      background: #faf9f6;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 10px;
+      padding: 2.8rem 2.2rem;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    .re-section.alt .service-card { background: #ffffff; }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, #b8923a, #d4b45a);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s ease;
+    }
+    .service-card:hover {
+      background: #ffffff;
+      transform: translateY(-8px);
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.09);
+      border-color: rgba(184, 146, 58, 0.3);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-num {
+      position: absolute;
+      top: 1.5rem; right: 1.8rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(184, 146, 58, 0.1);
+      line-height: 1;
+      transition: color 0.4s ease;
+    }
+    .service-card:hover .service-num { color: rgba(184, 146, 58, 0.25); }
+
+    .service-icon {
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      background: rgba(184, 146, 58, 0.1);
+      color: #b8923a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.4rem;
+      transition: all 0.4s ease;
+    }
+    .service-card:hover .service-icon {
+      background: #b8923a;
+      color: #fff;
+      transform: rotate(-8deg) scale(1.08);
+    }
+    .service-icon svg { width: 26px; height: 26px; stroke-width: 1.6; }
+
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f0f0f;
+      margin-bottom: 0.7rem;
+    }
+    .service-card p {
+      font-size: 0.92rem;
+      color: rgba(0, 0, 0, 0.6);
+      line-height: 1.7;
+    }
+
+    /* ===== PROPERTIES SHOWCASE ===== */
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .property-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    .property-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.12);
+      border-color: rgba(184, 146, 58, 0.3);
+    }
+    .property-img {
+      height: 240px;
+      position: relative;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      transition: transform 1s ease;
+    }
+    .property-card:hover .property-img { transform: scale(1.06); }
+    .property-tag {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: rgba(15,15,15,0.7);
+      backdrop-filter: blur(6px);
+      color: #d4b45a;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.8rem;
+      border-radius: 3px;
+      z-index: 2;
+    }
+    .property-body {
+      padding: 1.8rem;
+    }
+    .property-location {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      color: #b8923a;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .property-location svg { width: 13px; height: 13px; }
+    .property-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f0f0f;
+      margin-bottom: 0.6rem;
+      transition: color 0.3s ease;
+    }
+    .property-card:hover .property-body h3 { color: #b8923a; }
+    .property-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      margin-top: 1rem;
+    }
+    .property-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f0f0f;
+    }
+    .property-price span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      color: rgba(0, 0, 0, 0.5);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .property-arrow {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(184, 146, 58, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #b8923a;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+    .property-card:hover .property-arrow {
+      background: #b8923a;
+      color: #ffffff;
+      transform: rotate(-45deg);
+    }
+
+    /* ===== STATS STRIP ===== */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 10px;
+      padding: 3.5rem 2rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .stats-strip::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, transparent, #b8923a, transparent);
+      opacity: 0.7;
+    }
+    .stat-item {
+      text-align: center;
+      position: relative;
+    }
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 50px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+    .stat-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: #0f0f0f;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-item h4 .suffix { color: #b8923a; }
+    .stat-item p {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(0, 0, 0, 0.5);
+      font-weight: 600;
+    }
+
+    /* ===== PROCESS ===== */
+    .process-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .process-step {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 3rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+      align-items: start;
+      transition: all 0.4s ease;
+    }
+    .process-step:first-child { border-top: 1px solid rgba(0, 0, 0, 0.07); }
+    .process-step:hover {
+      padding-left: 1rem;
+      background: linear-gradient(90deg, rgba(184,146,58,0.03), transparent 70%);
+    }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: rgba(184, 146, 58, 0.35);
+      line-height: 1;
+      transition: color 0.4s ease;
+    }
+    .process-step:hover .step-num { color: #b8923a; }
+    .step-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0f0f0f;
+      margin-bottom: 0.6rem;
+    }
+    .step-content p {
+      font-size: 0.98rem;
+      color: rgba(0, 0, 0, 0.6);
+      line-height: 1.75;
+      max-width: 640px;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: #faf9f6;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+    .re-section.alt .faq-item { background: #ffffff; }
+    .faq-item:hover {
+      border-color: rgba(184, 146, 58, 0.3);
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+    .faq-item.active {
+      background: #ffffff;
+      border-color: rgba(184, 146, 58, 0.4);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+    }
+    .faq-question {
+      width: 100%;
+      padding: 1.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #0f0f0f;
+      transition: color 0.3s ease;
+      gap: 1rem;
+    }
+    .faq-item:hover .faq-question,
+    .faq-item.active .faq-question { color: #b8923a; }
+    .faq-icon {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+      position: relative;
+    }
+    .faq-item:hover .faq-icon { background: rgba(184, 146, 58, 0.1); }
+    .faq-item.active .faq-icon {
+      background: #b8923a;
+      transform: rotate(45deg);
+    }
+    .faq-icon::before, .faq-icon::after {
+      content: '';
+      position: absolute;
+      background: #0f0f0f;
+      transition: background 0.3s ease;
+    }
+    .faq-icon::before { width: 11px; height: 2px; }
+    .faq-icon::after { width: 2px; height: 11px; }
+    .faq-item.active .faq-icon::before,
+    .faq-item.active .faq-icon::after { background: #ffffff; }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    .faq-answer-inner {
+      padding: 0 2rem 1.8rem;
+      font-size: 0.95rem;
+      color: rgba(0, 0, 0, 0.6);
+      line-height: 1.8;
+    }
+
+    /* ===== CTA STRIP ===== */
+    .cta-strip {
+      position: relative;
+      padding: 6rem 6vw;
+      background: #0f0f0f;
+      color: #ffffff;
+      overflow: hidden;
+      isolation: isolate;
+      text-align: center;
+    }
+    .cta-strip::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: 50%;
+      transform: translateX(-50%);
+      width: 80vw; height: 80vw;
+      background: radial-gradient(circle, rgba(184, 146, 58, 0.12) 0%, transparent 55%);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .cta-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-strip h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .cta-strip h2 .gold {
+      background: linear-gradient(135deg, #d4b45a, #f0d98a, #b8923a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+    .cta-strip p {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1.1rem 2.6rem;
+      background: #b8923a;
+      color: #0f0f0f;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    .cta-btn:hover {
+      background: #d4b45a;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(184, 146, 58, 0.35);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .overview-grid { gap: 3rem; }
+      .services-grid, .properties-grid { gap: 1.5rem; }
+    }
+    @media (max-width: 900px) {
+      .page-hero { min-height: 60vh; padding: 8rem 5vw 5rem; }
+      .re-section { padding: 6rem 5vw; }
+      .overview-grid { grid-template-columns: 1fr; gap: 4rem; }
+      .overview-visuals { padding-left: 0; max-width: 500px; margin: 0 auto; }
+      .overview-badge { left: 0; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .properties-grid { grid-template-columns: 1fr 1fr; }
+      .stats-strip { grid-template-columns: 1fr 1fr; padding: 2.5rem 1.5rem; }
+      .stat-item:not(:last-child)::after { display: none; }
+      .process-step { grid-template-columns: 80px 1fr; gap: 1.5rem; }
+      .step-num { font-size: 2.4rem; }
+    }
+    @media (max-width: 600px) {
+      .services-grid, .properties-grid { grid-template-columns: 1fr; }
+      .faq-question { padding: 1.4rem 1.2rem; font-size: 1.05rem; }
+      .faq-answer-inner { padding: 0 1.2rem 1.4rem; }
+      .process-step { grid-template-columns: 1fr; gap: 0.8rem; padding: 2rem 0; }
+      .cta-strip { padding: 4.5rem 5vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR PLACEHOLDER ===== -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-hero-eyebrow">
+        <span class="dot"></span>
+        <span class="tag">Azerbaijan · Real Estate</span>
+      </div>
+      <h1 class="page-hero-title">
+        Premium Real Estate.<br>
+        <span class="gold">Across Azerbaijan.</span>
+      </h1>
+      <p class="page-hero-sub">
+        From landmark developments in Baku to premium residential investments in Ganja and Sumqayit — 
+        AL-WAREEN Real Estate delivers end-to-end solutions across Azerbaijan.
+      </p>
+      <div class="breadcrumb">
+        <a href="../../../index.html">Home</a>
+        <span>›</span>
+        <a href="../../../countries.html">Countries</a>
+        <span>›</span>
+        <a href="#">Azerbaijan</a>
+        <span>›</span>
+        <span>Real Estate</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OVERVIEW ===== -->
+  <section class="re-section">
+    <div class="re-container">
+      <div class="overview-grid">
+
+        <div class="page-reveal">
+          <div class="section-eyebrow">
+            <span class="dot"></span>
+            <span class="tag">Overview</span>
+          </div>
+          <h2 class="section-title" style="text-align:left; margin-bottom:1.5rem;">
+            Building Value.<br>
+            <span class="gold">Creating Legacies.</span>
+          </h2>
+          <p class="overview-desc">
+            Azerbaijan's real estate market is one of the region's most dynamic — driven by a growing economy, 
+            strategic location between East and West, and rapid urban development in Baku and beyond. 
+            AL-WAREEN stands at the center of this evolution, delivering premium real estate solutions 
+            that combine local insight with international standards.
+          </p>
+          <p class="overview-desc">
+            From property development and acquisition to investment advisory and portfolio management — 
+            we offer a complete ecosystem for buyers, sellers, and institutional investors across Azerbaijan's key cities.
+          </p>
+
+          <ul class="overview-points">
+            <li><span class="check-icon">✓</span> End-to-end development & acquisition services</li>
+            <li><span class="check-icon">✓</span> Investment advisory tailored to Azerbaijan's market dynamics</li>
+            <li><span class="check-icon">✓</span> Premium residential & commercial portfolio</li>
+            <li><span class="check-icon">✓</span> Transparent, regulation-compliant structures</li>
+          </ul>
+        </div>
+
+        <div class="overview-visuals page-reveal">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1000&q=85" 
+               alt="Azerbaijan Real Estate" class="overview-img-main">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=85" 
+               alt="Luxury Property" class="overview-img-sub">
+          <div class="overview-frame"></div>
+          <div class="overview-badge">
+            <h3>120+</h3>
+            <p>Properties Delivered</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="re-section alt">
+    <div class="re-container">
+      <div class="section-header page-reveal">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span class="tag">Our Services</span>
+        </div>
+        <h2 class="section-title">
+          Complete Real Estate<br>
+          <span class="gold">Solutions.</span>
+        </h2>
+        <p class="section-sub">
+          Whatever your real estate ambitions in Azerbaijan — we have the expertise, network, and infrastructure to deliver.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card page-reveal">
+          <span class="service-num">01</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <h3>Property Development</h3>
+          <p>From land acquisition to delivery — we develop premium residential, commercial, and mixed-use projects across Azerbaijan's major cities.</p>
+        </div>
+
+        <div class="service-card page-reveal">
+          <span class="service-num">02</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <h3>Investment Advisory</h3>
+          <p>Data-driven investment strategies and portfolio management designed to maximize returns in Azerbaijan's evolving market.</p>
+        </div>
+
+        <div class="service-card page-reveal">
+          <span class="service-num">03</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h3>Property Acquisition</h3>
+          <p>End-to-end support for buying — from market research and site selection to negotiation and legal completion.</p>
+        </div>
+
+        <div class="service-card page-reveal">
+          <span class="service-num">04</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M3 9h18M9 21V9"/>
+            </svg>
+          </div>
+          <h3>Property Management</h3>
+          <p>Full-service property and asset management — maximizing occupancy, yield, and long-term property value.</p>
+        </div>
+
+        <div class="service-card page-reveal">
+          <span class="service-num">05</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="9" y1="15" x2="15" y2="15"/>
+            </svg>
+          </div>
+          <h3>Legal & Documentation</h3>
+          <p>Comprehensive legal support, documentation and compliance for smooth, secure real estate transactions in Azerbaijan.</p>
+        </div>
+
+        <div class="service-card page-reveal">
+          <span class="service-num">06</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <h3>Market Intelligence</h3>
+          <p>Real-time market data, trend analysis, and valuation reports to inform smarter investment decisions across Azerbaijan.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS STRIP ===== -->
+  <section class="re-section" style="padding-top:0;">
+    <div class="re-container">
+      <div class="stats-strip page-reveal">
+        <div class="stat-item">
+          <h4>120<span class="suffix">+</span></h4>
+          <p>Properties Delivered</p>
+        </div>
+        <div class="stat-item">
+          <h4>8<span class="suffix">+</span></h4>
+          <p>Years in Market</p>
+        </div>
+        <div class="stat-item">
+          <h4>350<span class="suffix">M+</span></h4>
+          <p>AZN Portfolio Value</p>
+        </div>
+        <div class="stat-item">
+          <h4>100<span class="suffix">%</span></h4>
+          <p>Client Satisfaction</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED PROPERTIES ===== -->
+  <section class="re-section alt">
+    <div class="re-container">
+      <div class="section-header page-reveal">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span class="tag">Featured Portfolio</span>
+        </div>
+        <h2 class="section-title">
+          Properties That<br>
+          <span class="gold">Define Excellence.</span>
+        </h2>
+        <p class="section-sub">
+          A glimpse into our premium portfolio across Baku, Ganja, and Azerbaijan's most sought-after locations.
+        </p>
+      </div>
+
+      <div class="properties-grid">
+
+        <div class="property-card page-reveal">
+          <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80');">
+            <span class="property-tag">For Sale</span>
+          </div>
+          <div class="property-body">
+            <div class="property-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Baku · Nizami Street
+            </div>
+            <h3>Luxury Residential Tower</h3>
+            <div class="property-meta">
+              <div class="property-price">AZN 850K <span>/ Unit</span></div>
+              <div class="property-arrow">↗</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card page-reveal">
+          <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80');">
+            <span class="property-tag">For Lease</span>
+          </div>
+          <div class="property-body">
+            <div class="property-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Baku · White City
+            </div>
+            <h3>Premium Office Space</h3>
+            <div class="property-meta">
+              <div class="property-price">AZN 60K <span>/ Year</span></div>
+              <div class="property-arrow">↗</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card page-reveal">
+          <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80');">
+            <span class="property-tag">For Sale</span>
+          </div>
+          <div class="property-body">
+            <div class="property-location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Ganja · City Center
+            </div>
+            <h3>Modern Villa Compound</h3>
+            <div class="property-meta">
+              <div class="property-price">AZN 420K <span>/ Unit</span></div>
+              <div class="property-arrow">↗</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section class="re-section">
+    <div class="re-container">
+      <div class="section-header page-reveal">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span class="tag">Our Process</span>
+        </div>
+        <h2 class="section-title">
+          How We<br>
+          <span class="gold">Deliver Results.</span>
+        </h2>
+        <p class="section-sub">
+          A transparent, structured process — built to give you clarity and confidence at every step.
+        </p>
+      </div>
+
+      <div class="process-list">
+        <div class="process-step page-reveal">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Discovery & Consultation</h3>
+            <p>We start by deeply understanding your goals — whether you're investing, buying, developing, or managing property in Azerbaijan.</p>
+          </div>
+        </div>
+        <div class="process-step page-reveal">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>Market Research & Strategy</h3>
+            <p>Our analysts identify the best opportunities across Azerbaijan's key cities, evaluate risk, and craft a tailored investment or acquisition strategy.</p>
+          </div>
+        </div>
+        <div class="process-step page-reveal">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Execution & Negotiation</h3>
+            <p>From offer to contract — our team handles every detail with precision, ensuring smooth, secure transactions.</p>
+          </div>
+        </div>
+        <div class="process-step page-reveal">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>Handover & Aftercare</h3>
+            <p>Our relationship continues post-purchase — with property management, valuation, and ongoing advisory support.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="re-section alt">
+    <div class="re-container">
+      <div class="section-header page-reveal">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span class="tag">Common Questions</span>
+        </div>
+        <h2 class="section-title">
+          Real Estate <span class="gold">FAQs.</span>
+        </h2>
+      </div>
+
+      <div class="faq-accordion">
+        <div class="faq-item page-reveal">
+          <button class="faq-question">
+            Can foreign nationals invest in Azerbaijani real estate?
+            <div class="faq-icon"></div>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes, under specific regulations. Foreign nationals can invest in certain designated zones and through specific legal structures. Our team provides complete guidance on eligibility, freehold vs. leasehold, and required processes in Azerbaijan.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item page-reveal">
+          <button class="faq-question">
+            What types of properties do you develop?
+            <div class="faq-icon"></div>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              We develop premium residential towers, villa compounds, commercial office spaces, mixed-use developments, and select hospitality assets. Every project is designed to meet the highest standards while respecting local context and architectural heritage.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item page-reveal">
+          <button class="faq-question">
+            Do you offer financing or mortgage support?
+            <div class="faq-icon"></div>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              While we are not a lender, we work closely with leading Azerbaijani banks and financing partners to help our clients access competitive mortgage options — including Sharia-compliant structures where applicable.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item page-reveal">
+          <button class="faq-question">
+            How do I request a property viewing or consultation?
+            <div class="faq-icon"></div>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Simply fill out the contact form on our Contact page, or call our Baku office directly. Our team will schedule a consultation within 24-48 hours to discuss your requirements.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA STRIP ===== -->
+  <section class="cta-strip">
+    <div class="cta-inner page-reveal">
+      <h2>
+        Invest in Azerbaijan.<br>
+        <span class="gold">Invest with Confidence.</span>
+      </h2>
+      <p>
+        Whether you're acquiring your first property or expanding an institutional portfolio — 
+        our real estate experts are ready to guide you.
+      </p>
+      <a href="../../../contact.html" class="cta-btn">Book a Consultation <span>↗</span></a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER PLACEHOLDER ===== -->
+  <div id="footer-placeholder"></div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="../../../navbar.js"></script>
+  <script src="../../../footer.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Reveal Observer
+      const revealEls = document.querySelectorAll('.page-reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+      revealEls.forEach((el, i) => {
+        el.style.transitionDelay = `${(i % 3) * 0.1}s`;
+        observer.observe(el);
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const answer = item.querySelector('.faq-answer');
+          const isActive = item.classList.contains('active');
+
+          document.querySelectorAll('.faq-item').forEach(other => {
+            other.classList.remove('active');
+            other.querySelector('.faq-answer').style.maxHeight = null;
+          });
+
+          if (!isActive) {
+            item.classList.add('active');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
