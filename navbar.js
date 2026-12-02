@@ -420,11 +420,11 @@ document.addEventListener("DOMContentLoaded", function () {
           </div>
         </li>
 
-        <li><a href="#why-us">Why Us</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="/why-us.html">Why Us</a></li>
+        <li><a href="/contact.html">Contact</a></li>
       </ul>
 
-      <a href="#contact" class="nav-btn">
+      <a href="/contact.html" class="nav-btn">
         <span>Get in Touch</span>
       </a>
 
