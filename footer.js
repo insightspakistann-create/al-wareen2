@@ -290,7 +290,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <!-- Brand Column -->
           <div class="footer-brand">
             <a href="index.html" class="footer-logo">
-              <img src="https://iili.io/oComGhg.png" alt="AL-WAREEN Logo">
+              <img src="https://iili.io/onBvzva.jpg" alt="AL-WAREEN Logo">
             </a>
             <p class="footer-desc">
               A diversified Saudi business group connecting six service divisions through a commitment to trust, quality and thoughtful delivery.
