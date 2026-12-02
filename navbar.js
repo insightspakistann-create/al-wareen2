@@ -378,46 +378,47 @@ document.addEventListener("DOMContentLoaded", function () {
             Countries <span class="chevron">▾</span>
           </a>
           <div class="dropdown-menu">
-  <div class="dropdown-col">
-    <h4>Saudi Arabia</h4>
-    <ul>
-      <li><a href="/countries/saudi-arabia/real-estate.html">Real Estate</a></li>
-      <li><a href="/countries/saudi-arabia/tax.html">Tax Services</a></li>
-      <li><a href="/countries/saudi-arabia/hospitality.html">Hospitality Services</a></li>
-    </ul>
-  </div>
-  <div class="dropdown-col">
-    <h4>Pakistan</h4>
-    <ul>
-      <li><a href="/countries/pakistan/real-estate.html">Real Estate</a></li>
-      <li><a href="/countries/pakistan/tax.html">Tax Services</a></li>
-      <li><a href="/countries/pakistan/hospitality.html">Hospitality Services</a></li>
-    </ul>
-  </div>
-  <div class="dropdown-col">
-    <h4>Iran</h4>
-    <ul>
-      <li><a href="/countries/iran/real-estate.html">Real Estate</a></li>
-      <li><a href="/countries/iran/tax.html">Tax Services</a></li>
-      <li><a href="/countries/iran/hospitality.html">Hospitality Services</a></li>
-    </ul>
-  </div>
-  <div class="dropdown-col">
-    <h4>Azerbaijan</h4>
-    <ul>
-      <li><a href="/countries/azerbaijan/real-estate.html">Real Estate</a></li>
-      <li><a href="/countries/azerbaijan/tax.html">Tax Services</a></li>
-      <li><a href="/countries/azerbaijan/hospitality.html">Hospitality Services</a></li>
-    </ul>
-  </div>
-  <div class="dropdown-col">
-    <h4>USA</h4>
-    <ul>
-      <li><a href="/countries/usa/hospitality.html">Hospitality Services</a></li>
-      <li><a href="/countries/usa/cab.html">Cab Services</a></li>
-    </ul>
-  </div>
-</div>
+            <div class="dropdown-col">
+              <h4>Saudi Arabia</h4>
+              <ul>
+                <li><a href="/countries/saudi-arabia/real-estate.html">Real Estate</a></li>
+                <li><a href="/countries/saudi-arabia/cab.html">Cab Services</a></li>
+                <li><a href="/countries/saudi-arabia/hospitality.html">Hospitality Services</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-col">
+              <h4>Pakistan</h4>
+              <ul>
+                <li><a href="/countries/pakistan/real-estate.html">Real Estate</a></li>
+                <li><a href="/countries/pakistan/cab.html">Cab Services</a></li>
+                <li><a href="/countries/pakistan/hospitality.html">Hospitality Services</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-col">
+              <h4>Iran</h4>
+              <ul>
+                <li><a href="/countries/iran/real-estate.html">Real Estate</a></li>
+                <li><a href="/countries/iran/cab.html">Cab Services</a></li>
+                <li><a href="/countries/iran/hospitality.html">Hospitality Services</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-col">
+              <h4>Azerbaijan</h4>
+              <ul>
+                <li><a href="/countries/azerbaijan/real-estate.html">Real Estate</a></li>
+                <li><a href="/countries/azerbaijan/cab.html">Cab Services</a></li>
+                <li><a href="/countries/azerbaijan/hospitality.html">Hospitality Services</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-col">
+              <h4>USA</h4>
+              <ul>
+                <li><a href="/countries/usa/hospitality.html">Hospitality Services</a></li>
+                <li><a href="/countries/usa/cab.html">Cab Services</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
 
         <li><a href="/why-us.html">Why Us</a></li>
         <li><a href="/contact.html">Contact</a></li>
@@ -477,7 +478,7 @@ document.addEventListener("DOMContentLoaded", function () {
         mobileBtn.classList.remove('active');
         navLinks.classList.remove('active');
         document.body.style.overflow = '';
-        
+
         if (!link.closest('.nav-dropdown')) {
           links.forEach(l => l.classList.remove('active'));
           link.classList.add('active');
