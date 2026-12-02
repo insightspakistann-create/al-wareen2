@@ -371,7 +371,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#home" class="active">Home</a></li>
-        <li><a href="/about.html/">About</a></li>
+        <li><a href="/about.html">About</a></li>
 
         <li class="nav-dropdown" id="countriesDropdown">
           <a href="#countries">
