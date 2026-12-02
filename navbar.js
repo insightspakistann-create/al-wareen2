@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       .nav-logo img {
-        height: 45px;
+        height: 80px;
         width: auto;
         object-fit: contain;
         transition: transform 0.3s ease;
@@ -365,16 +365,16 @@ document.addEventListener("DOMContentLoaded", function () {
     </style>
 
     <header class="navbar" id="navbar">
-      <a href="index.html" class="nav-logo">
+      <a href="/index.html" class="nav-logo">
         <img src="https://iili.io/onBvzva.jpg" alt="AL-WAREEN Logo">
       </a>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="/home" class="active">Home</a></li>
-        <li><a href="/about.html">About</a></li>
+        <li><a href="/index.html" data-nav="home">Home</a></li>
+        <li><a href="/about.html" data-nav="about">About</a></li>
 
         <li class="nav-dropdown" id="countriesDropdown">
-          <a href="/countries.html">
+          <a href="/countries.html" data-nav="countries">
             Countries <span class="chevron">▾</span>
           </a>
           <div class="dropdown-menu">
@@ -420,8 +420,8 @@ document.addEventListener("DOMContentLoaded", function () {
           </div>
         </li>
 
-        <li><a href="/why-us.html">Why Us</a></li>
-        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/why-us.html" data-nav="why-us">Why Us</a></li>
+        <li><a href="/contact.html" data-nav="contact">Contact</a></li>
       </ul>
 
       <a href="/contact.html" class="nav-btn">
@@ -444,9 +444,64 @@ document.addEventListener("DOMContentLoaded", function () {
     const navbar = document.getElementById('navbar');
     const mobileBtn = document.getElementById('mobileMenuBtn');
     const navLinks = document.getElementById('navLinks');
-    const links = document.querySelectorAll('.nav-links > li > a');
     const dropdown = document.getElementById('countriesDropdown');
     const dropdownToggle = dropdown.querySelector('> a');
+
+    // ===== ACTIVE LINK HANDLING =====
+    // Get current page path (strip query string and hash)
+    function getCurrentPath() {
+      let path = window.location.pathname;
+      // Remove trailing slash except for root
+      if (path.length > 1 && path.endsWith('/')) {
+        path = path.slice(0, -1);
+      }
+      // Handle root as home
+      if (path === '' || path === '/') {
+        return 'home';
+      }
+      // Get the last segment (filename or folder)
+      const segments = path.split('/').filter(Boolean);
+      const last = segments[segments.length - 1] || '';
+      return last.toLowerCase();
+    }
+
+    // Determine which nav item is active
+    function setActiveNav() {
+      const current = getCurrentPath();
+      const allNavLinks = document.querySelectorAll('.nav-links > li > a');
+
+      // Remove existing active from all
+      allNavLinks.forEach(l => l.classList.remove('active'));
+
+      // Map current page to nav item
+      let activeNav = null;
+
+      if (current === 'home' || current === 'index.html' || current === '') {
+        activeNav = 'home';
+      } else if (current === 'about.html' || current === 'about') {
+        activeNav = 'about';
+      } else if (current === 'why-us.html' || current === 'why-us') {
+        activeNav = 'why-us';
+      } else if (current === 'contact.html' || current === 'contact') {
+        activeNav = 'contact';
+      } else if (
+        current === 'countries.html' || current === 'countries' ||
+        path.includes('/countries/') ||
+        current === 'real-estate.html' || current === 'cab.html' ||
+        current === 'hospitality.html' || current === 'tax.html'
+      ) {
+        activeNav = 'countries';
+      }
+
+      // Apply active class
+      if (activeNav) {
+        const target = document.querySelector(`.nav-links > li > a[data-nav="${activeNav}"]`);
+        if (target) target.classList.add('active');
+      }
+    }
+
+    // Run on load
+    setActiveNav();
 
     // Scroll Effect
     window.addEventListener('scroll', () => {
@@ -478,11 +533,6 @@ document.addEventListener("DOMContentLoaded", function () {
         mobileBtn.classList.remove('active');
         navLinks.classList.remove('active');
         document.body.style.overflow = '';
-
-        if (!link.closest('.nav-dropdown')) {
-          links.forEach(l => l.classList.remove('active'));
-          link.classList.add('active');
-        }
       });
     });
 
