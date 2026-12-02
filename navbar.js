@@ -374,7 +374,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <li><a href="/about.html">About</a></li>
 
         <li class="nav-dropdown" id="countriesDropdown">
-          <a href="#countries">
+          <a href="/countries.html">
             Countries <span class="chevron">▾</span>
           </a>
           <div class="dropdown-menu">
