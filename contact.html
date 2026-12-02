@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="Get in touch with AL-WAREEN — discuss your next project across real estate, tax, hospitality and cab services in five countries.">
+  <title>Contact Us | AL-WAREEN</title>
+  <link rel="icon" href="https://i.postimg.cc/tgfyN2NK/site-icon.png">
+
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== GLOBAL RESET ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #faf9f6;
+      color: #0f0f0f;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10rem 6vw 6rem;
+      background: #0f0f0f;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+      opacity: 0.3;
+      z-index: -2;
+      transform: scale(1.05);
+      animation: slowZoom 20s ease-in-out infinite alternate;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,15,15,0.9) 0%, rgba(15,15,15,0.75) 60%, #faf9f6 100%);
+      z-index: -1;
+    }
+
+    @keyframes slowZoom {
+      0% { transform: scale(1.05); }
+      100% { transform: scale(1.15); }
+    }
+
+    .page-hero-content {
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s 0.2s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+    }
+
+    .page-hero-eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #b8923a;
+      box-shadow: 0 0 15px rgba(184, 146, 58, 0.8);
+    }
+
+    .page-hero-eyebrow .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #d4b45a;
+    }
+
+    .page-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s 0.4s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+    }
+
+    .page-hero-title .gold {
+      background: linear-gradient(135deg, #d4b45a, #f0d98a, #b8923a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+      font-weight: 800;
+    }
+
+    .page-hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.8;
+      max-width: 640px;
+      margin: 0 auto;
+      font-weight: 300;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s 0.6s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      animation: fadeUp 1s 0.8s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+    }
+    .breadcrumb a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .breadcrumb a:hover { color: #d4b45a; }
+    .breadcrumb span { color: #b8923a; }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== PAGE REVEAL ===== */
+    .page-reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    .page-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact-section {
+      position: relative;
+      padding: 8rem 6vw;
+      background: #faf9f6;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .contact-bg-glow {
+      position: absolute;
+      top: 50%; left: 0;
+      width: 50vw; height: 50vw;
+      background: radial-gradient(circle, rgba(184, 146, 58, 0.05) 0%, transparent 60%);
+      transform: translate(-30%, -50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .contact-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .contact-header {
+      margin-bottom: 4rem;
+    }
+    .contact-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+    .contact-eyebrow .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #b8923a;
+      box-shadow: 0 0 10px rgba(184, 146, 58, 0.6);
+    }
+    .contact-eyebrow .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #b8923a;
+    }
+    .contact-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #0f0f0f;
+    }
+    .contact-title .gold {
+      background: linear-gradient(135deg, #a07d2e, #d4b45a, #b8923a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+
+    /* Grid Layout */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: stretch;
+    }
+
+    /* ===== FORM ===== */
+    .contact-form-wrapper {
+      background: #ffffff;
+      padding: 4rem;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-box label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(0, 0, 0, 0.5);
+      margin-bottom: 0.5rem;
+    }
+
+    .input-box input,
+    .input-box select,
+    .input-box textarea {
+      width: 100%;
+      padding: 1rem 0;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: #0f0f0f;
+      outline: none;
+      transition: border-color 0.3s ease;
+      border-radius: 0;
+    }
+
+    .input-box input:focus,
+    .input-box select:focus,
+    .input-box textarea:focus {
+      border-bottom-color: #b8923a;
+    }
+
+    .input-box select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23b8923a%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.5rem top 50%;
+      background-size: 0.65rem auto;
+    }
+
+    .input-box textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.2rem 2.5rem;
+      background: #0f0f0f;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+      margin-top: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: #b8923a;
+      transition: left 0.4s ease;
+      z-index: 1;
+    }
+    .submit-btn:hover::before { left: 0; }
+
+    .submit-btn span, .submit-btn svg {
+      position: relative;
+      z-index: 2;
+    }
+    .submit-btn svg {
+      width: 18px; height: 18px;
+      transition: transform 0.3s ease;
+    }
+    .submit-btn:hover {
+      box-shadow: 0 10px 25px rgba(184, 146, 58, 0.3);
+    }
+    .submit-btn:hover svg {
+      transform: translateX(5px) translateY(-5px);
+    }
+
+    /* Success message */
+    .form-success {
+      display: none;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1rem 1.5rem;
+      background: rgba(184, 146, 58, 0.1);
+      border: 1px solid rgba(184, 146, 58, 0.3);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #a07d2e;
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+    .form-success.show { display: flex; }
+
+    /* ===== INFO SIDE ===== */
+    .contact-info-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Map */
+    .map-box {
+      width: 100%;
+      height: 320px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      filter: grayscale(100%) contrast(1.1);
+      transition: filter 0.5s ease;
+    }
+    .map-box:hover { filter: grayscale(0%) contrast(1); }
+
+    .map-box iframe {
+      width: 100%; height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .map-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(184, 146, 58, 0.08);
+      pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+
+    /* Info Cards */
+    .info-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .info-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      background: #ffffff;
+      padding: 1.8rem;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: all 0.4s ease;
+    }
+    .info-card:hover {
+      border-color: rgba(184, 146, 58, 0.3);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+      transform: translateY(-5px);
+    }
+
+    .info-icon {
+      width: 45px; height: 45px;
+      background: rgba(184, 146, 58, 0.1);
+      color: #b8923a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.4s ease;
+    }
+    .info-card:hover .info-icon {
+      background: #b8923a;
+      color: #ffffff;
+    }
+    .info-icon svg { width: 20px; height: 20px; }
+
+    .info-content h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: #0f0f0f;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .info-content p, .info-content a {
+      font-size: 0.88rem;
+      color: rgba(0, 0, 0, 0.6);
+      line-height: 1.6;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .info-content a:hover { color: #b8923a; }
+
+    /* Social strip */
+    .social-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1.5rem 1.8rem;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+    }
+    .social-strip .label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(0, 0, 0, 0.5);
+      margin-right: auto;
+    }
+    .social-link {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f0f0f;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .social-link:hover {
+      background: #b8923a;
+      border-color: #b8923a;
+      color: #ffffff;
+      transform: translateY(-3px);
+    }
+    .social-link svg { width: 16px; height: 16px; }
+
+    /* ===== FAQ MINI ===== */
+    .faq-section {
+      position: relative;
+      padding: 8rem 6vw;
+      background: #ffffff;
+      border-top: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    .faq-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .faq-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .faq-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #0f0f0f;
+    }
+    .faq-title .gold {
+      background: linear-gradient(135deg, #a07d2e, #d4b45a, #b8923a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+
+    .faq-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background: #faf9f6;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+    .faq-item:hover {
+      border-color: rgba(184, 146, 58, 0.3);
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+    .faq-item.active {
+      background: #ffffff;
+      border-color: rgba(184, 146, 58, 0.4);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 1.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #0f0f0f;
+      transition: color 0.3s ease;
+      gap: 1rem;
+    }
+    .faq-item:hover .faq-question,
+    .faq-item.active .faq-question { color: #b8923a; }
+
+    .faq-icon {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+      position: relative;
+    }
+    .faq-item:hover .faq-icon { background: rgba(184, 146, 58, 0.1); }
+    .faq-item.active .faq-icon {
+      background: #b8923a;
+      transform: rotate(45deg);
+    }
+    .faq-icon::before, .faq-icon::after {
+      content: '';
+      position: absolute;
+      background: #0f0f0f;
+      transition: background 0.3s ease;
+    }
+    .faq-icon::before { width: 11px; height: 2px; }
+    .faq-icon::after { width: 2px; height: 11px; }
+    .faq-item.active .faq-icon::before,
+    .faq-item.active .faq-icon::after { background: #ffffff; }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    .faq-answer-inner {
+      padding: 0 2rem 1.8rem;
+      font-size: 0.95rem;
+      color: rgba(0, 0, 0, 0.6);
+      line-height: 1.8;
+    }
+
+    /* ===== CTA STRIP ===== */
+    .cta-strip {
+      position: relative;
+      padding: 6rem 6vw;
+      background: #0f0f0f;
+      color: #ffffff;
+      overflow: hidden;
+      isolation: isolate;
+      text-align: center;
+    }
+    .cta-strip::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: 50%;
+      transform: translateX(-50%);
+      width: 80vw; height: 80vw;
+      background: radial-gradient(circle, rgba(184, 146, 58, 0.12) 0%, transparent 55%);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .cta-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-strip h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .cta-strip h2 .gold {
+      background: linear-gradient(135deg, #d4b45a, #f0d98a, #b8923a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+    .cta-strip p {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1.1rem 2.6rem;
+      background: #b8923a;
+      color: #0f0f0f;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    .cta-btn:hover {
+      background: #d4b45a;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(184, 146, 58, 0.35);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 4rem; }
+      .contact-form-wrapper { padding: 3rem 2rem; }
+    }
+    @media (max-width: 900px) {
+      .page-hero { min-height: 50vh; padding: 8rem 5vw 5rem; }
+      .contact-section, .faq-section { padding: 6rem 5vw; }
+    }
+    @media (max-width: 600px) {
+      .input-group { grid-template-columns: 1fr; }
+      .info-cards { grid-template-columns: 1fr; }
+      .contact-form-wrapper { padding: 2.5rem 1.5rem; }
+      .faq-question { padding: 1.4rem 1.2rem; font-size: 1.05rem; }
+      .faq-answer-inner { padding: 0 1.2rem 1.4rem; }
+      .social-strip { flex-wrap: wrap; }
+      .cta-strip { padding: 4.5rem 5vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR PLACEHOLDER ===== -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-hero-eyebrow">
+        <span class="dot"></span>
+        <span class="tag">Get In Touch</span>
+      </div>
+      <h1 class="page-hero-title">
+        Let's Build Something<br>
+        <span class="gold">Together.</span>
+      </h1>
+      <p class="page-hero-sub">
+        Whether you have a project in mind, a question, or just want to explore possibilities — 
+        our team is ready to listen.
+      </p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Contact</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact-section">
+    <div class="contact-bg-glow"></div>
+
+    <div class="contact-container">
+
+      <!-- Header -->
+      <div class="contact-header page-reveal">
+        <div class="contact-eyebrow">
+          <span class="dot"></span>
+          <span class="tag">Start a Conversation</span>
+        </div>
+        <h2 class="contact-title">
+          Let's Discuss Your<br>
+          <span class="gold">Next Big Project.</span>
+        </h2>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- 1. FORM -->
+        <div class="contact-form-wrapper page-reveal">
+          <form class="contact-form" id="contactForm" onsubmit="event.preventDefault();">
+            <div class="input-group">
+              <div class="input-box">
+                <label>Full Name</label>
+                <input type="text" placeholder="John Doe" required>
+              </div>
+              <div class="input-box">
+                <label>Email Address</label>
+                <input type="email" placeholder="john@example.com" required>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <div class="input-box">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="+966 11 234 5678">
+              </div>
+              <div class="input-box">
+                <label>Country</label>
+                <select required>
+                  <option value="" disabled selected>Select Country</option>
+                  <option value="saudi">Saudi Arabia</option>
+                  <option value="pakistan">Pakistan</option>
+                  <option value="iran">Iran</option>
+                  <option value="azerbaijan">Azerbaijan</option>
+                  <option value="usa">USA</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-box">
+              <label>Division of Interest</label>
+              <select required>
+                <option value="" disabled selected>Select Division</option>
+                <option value="realestate">Real Estate</option>
+                <option value="tax">Tax Services</option>
+                <option value="hospitality">Hospitality Services</option>
+                <option value="cab">Cab Services</option>
+                <option value="other">Other / General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="input-box">
+              <label>Your Message</label>
+              <textarea rows="4" placeholder="Tell us about your project requirements..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+              <span>Send Message</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+
+            <div class="form-success" id="formSuccess">
+              <span>✓</span>
+              <span>Thank you! Your message has been sent successfully. We'll get back to you shortly.</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- 2. MAP & INFO -->
+        <div class="contact-info-wrapper page-reveal">
+
+          <!-- Map -->
+          <div class="map-box">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.577482814804!2d46.68571831537016!3d24.713551955867306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f0381f9a9d5f3%3A0x6b4f69b2c3b4e8a!2sKing%20Fahd%20Rd%2C%20Riyadh!5e0!3m2!1sen!2ssa!4v1620000000000!5m2!1sen!2ssa" 
+              allowfullscreen="" 
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <!-- Info Cards -->
+          <div class="info-cards">
+            <div class="info-card">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <div class="info-content">
+                <h4>Headquarters</h4>
+                <p>King Fahd Road, Tower 12<br>Riyadh, Saudi Arabia</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div class="info-content">
+                <h4>Direct Line</h4>
+                <p><a href="tel:+966112345678">+966 11 234 5678</a></p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div class="info-content">
+                <h4>Email Us</h4>
+                <p><a href="mailto:info@alwareen.com">info@alwareen.com</a></p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <div class="info-content">
+                <h4>Working Hours</h4>
+                <p>Sun – Thu: 9:00 AM – 6:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Strip -->
+          <div class="social-strip">
+            <span class="label">Follow Us</span>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== FAQ MINI ===== -->
+  <section class="faq-section">
+    <div class="faq-container">
+
+      <div class="faq-header page-reveal">
+        <div class="contact-eyebrow" style="justify-content:center;">
+          <span class="dot"></span>
+          <span class="tag">Common Questions</span>
+        </div>
+        <h2 class="faq-title">
+          Quick <span class="gold">Answers.</span>
+        </h2>
+      </div>
+
+      <div class="faq-accordion">
+
+        <div class="faq-item page-reveal">
+          <button class="faq-question">
+            How quickly do you respond to inquiries?
+            <div class="faq-icon"></div>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              We respond to all inquiries within 24 business hours. For urgent matters, we recommend calling our direct line for the fastest response.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item page-reveal">
+          <button class="faq-question">
+            Can I request a custom solution for my business?
+            <div class="faq-icon"></div>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Absolutely. Our divisions are designed to collaborate. Whether you need integrated real estate, tax, or hospitality services, we tailor our solutions to meet your specific needs.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item page-reveal">
+          <button class="faq-question">
+            Do you work with international clients?
+            <div class="faq-icon"></div>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes. With operations across five countries — Saudi Arabia, Pakistan, Iran, Azerbaijan, and the USA — we serve clients globally with localized expertise.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item page-reveal">
+          <button class="faq-question">
+            What information should I include in my message?
+            <div class="faq-icon"></div>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Please share your project scope, timeline, country of interest, and any specific division requirements. The more context you provide, the faster we can respond with a tailored proposal.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CTA STRIP ===== -->
+  <section class="cta-strip">
+    <div class="cta-inner page-reveal">
+      <h2>
+        Ready When<br>
+        <span class="gold">You Are.</span>
+      </h2>
+      <p>
+        Prefer to talk directly? Our team is available Sunday to Thursday, 9 AM to 6 PM. 
+        Let's turn your vision into something remarkable.
+      </p>
+      <a href="tel:+966112345678" class="cta-btn">Call Us Now <span>↗</span></a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER PLACEHOLDER ===== -->
+  <div id="footer-placeholder"></div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="navbar.js"></script>
+  <script src="footer.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Reveal Observer
+      const revealEls = document.querySelectorAll('.page-reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+      revealEls.forEach((el, i) => {
+        el.style.transitionDelay = `${(i % 3) * 0.1}s`;
+        observer.observe(el);
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const answer = item.querySelector('.faq-answer');
+          const isActive = item.classList.contains('active');
+
+          // Close all others
+          document.querySelectorAll('.faq-item').forEach(other => {
+            other.classList.remove('active');
+            other.querySelector('.faq-answer').style.maxHeight = null;
+          });
+
+          // Toggle current
+          if (!isActive) {
+            item.classList.add('active');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+          }
+        });
+      });
+
+      // Contact Form Success Demo
+      const form = document.getElementById('contactForm');
+      const successMsg = document.getElementById('formSuccess');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          successMsg.classList.add('show');
+          form.reset();
+          setTimeout(() => successMsg.classList.remove('show'), 6000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
