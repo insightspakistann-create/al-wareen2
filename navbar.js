@@ -468,6 +468,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Determine which nav item is active
     function setActiveNav() {
       const current = getCurrentPath();
+      const path = window.location.pathname.toLowerCase(); // ✅ FIX: define path
       const allNavLinks = document.querySelectorAll('.nav-links > li > a');
 
       // Remove existing active from all
