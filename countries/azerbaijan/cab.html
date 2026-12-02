@@ -1,1 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="AL-WAREEN Cab Services in Azerbaijan — premium, reliable passenger transport across Baku, Ganja, Sumqayit and beyond. Safety, punctuality and comfort guaranteed.">
+  <title>Cab Services in Azerbaijan | AL-WAREEN</title>
+  <link rel="icon" href="https://i.postimg.cc/tgfyN2NK/site-icon.png">
 
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== GLOBAL RESET ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #faf9f6;
+      color: #0f0f0f;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10rem 6vw 6rem;
+      background: #0f0f0f;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
+      opacity: 0.35;
+      z-index: -2;
+      transform: scale(1.05);
+      animation: slowZoom 20s ease-in-out infinite alternate;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,15,15,0.88) 0%, rgba(15,15,15,0.75) 60%, #faf9f6 100%);
+      z-index: -1;
+    }
+
+    @keyframes slowZoom {
+      0% { transform: scale(1.05); }
+      100% { transform: scale(1.15); }
+    }
+
+    .page-hero-content {
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s 0.2s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+    }
+
+    .page-hero-eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #b8923a;
+      box-shadow: 0 0 15px rgba(184, 146, 58, 0.8);
+    }
+
+    .page-hero-eyebrow .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #d4b45a;
+    }
+
+    .page-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s 0.4s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+    }
+
+    .page-hero-title .gold {
+      background: linear-gradient(135deg, #d4b45a, #f0d98a, #b8923a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+      font-weight: 800;
+    }
+
+    .page-hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.8;
+      max-width: 640px;
+      margin: 0 auto;
+      font-weight: 300;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s 0.6s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      animation: fadeUp 1s 0.8s cubic-bezier(0.2, 0.9, 0.4, 1) forwards;
+      flex-wrap: wrap;
+    }
+    .breadcrumb a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .breadcrumb a:hover { color: #d4b45a; }
+    .breadcrumb span { color: #b8923a; }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== PAGE REVEAL ===== */
+    .page-reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    .page-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== SECTION WRAPPER ===== */
+    .section {
+      position: relative;
+      padding: 8rem 6vw;
+      background: #faf9f6;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .section.alt { background: #ffffff; }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 4.5rem;
+    }
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+    .section-eyebrow .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #b8923a;
+      box-shadow: 0 0 10px rgba(184, 146, 58, 0.6);
+    }
+    .section-eyebrow .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #b8923a;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #0f0f0f;
+    }
+    .section-title .gold {
+      background: linear-gradient(135deg, #a07d2e, #d4b45a, #b8923a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: rgba(0, 0, 0, 0.6);
+      line-height: 1.75;
+      margin-top: 1rem;
+    }
+
+    /* ===== INTRO / OVERVIEW ===== */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .intro-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #0f0f0f;
+      margin-bottom: 1.6rem;
+    }
+    .intro-title .gold {
+      background: linear-gradient(135deg, #a07d2e, #d4b45a, #b8923a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+    .intro-desc {
+      font-size: 1rem;
+      color: rgba(0, 0, 0, 0.6);
+      line-height: 1.85;
+      margin-bottom: 1.4rem;
+    }
+    .intro-points {
+      list-style: none;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 0;
+    }
+    .intro-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      font-size: 0.95rem;
+      color: #0f0f0f;
+      font-weight: 500;
+    }
+    .check-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      background: rgba(184, 146, 58, 0.12);
+      color: #b8923a;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      font-weight: bold;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .intro-visuals {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .intro-img-main {
+      width: 100%;
+      border-radius: 6px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+      position: relative;
+      z-index: 2;
+    }
+    .intro-img-sub {
+      position: absolute;
+      bottom: -8%;
+      right: -5%;
+      width: 55%;
+      border-radius: 6px;
+      border: 8px solid #faf9f6;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      z-index: 3;
+    }
+    .intro-frame {
+      position: absolute;
+      top: -18px; left: 10px;
+      width: 100%; height: 100%;
+      border: 2px solid #b8923a;
+      border-radius: 6px;
+      z-index: 1;
+    }
+    .intro-badge {
+      position: absolute;
+      top: 8%;
+      left: -8%;
+      background: #0f0f0f;
+      color: #fff;
+      padding: 1.5rem 2rem;
+      border-radius: 4px;
+      border-left: 4px solid #b8923a;
+      z-index: 4;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      animation: floatBadge 4s ease-in-out infinite alternate;
+    }
+    .intro-badge h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: #b8923a;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .intro-badge p {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.8;
+    }
+    @keyframes floatBadge {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-12px); }
+    }
+
+    /* ===== SERVICES CARDS ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .service-card {
+      position: relative;
+      background: #faf9f6;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 10px;
+      padding: 3rem 2.2rem;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    .section.alt .service-card { background: #ffffff; }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, #b8923a, #d4b45a);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s ease;
+    }
+    .service-card:hover {
+      background: #ffffff;
+      transform: translateY(-8px);
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.09);
+      border-color: rgba(184, 146, 58, 0.3);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-num {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.8rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(184, 146, 58, 0.1);
+      line-height: 1;
+      transition: color 0.4s ease;
+    }
+    .service-card:hover .service-num { color: rgba(184, 146, 58, 0.25); }
+
+    .service-icon {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: rgba(184, 146, 58, 0.1);
+      color: #b8923a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      transition: all 0.4s ease;
+    }
+    .service-card:hover .service-icon {
+      background: #b8923a;
+      color: #fff;
+      transform: rotate(-8deg) scale(1.08);
+    }
+    .service-icon svg { width: 28px; height: 28px; stroke-width: 1.6; }
+
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #0f0f0f;
+      margin-bottom: 0.8rem;
+    }
+    .service-card p {
+      font-size: 0.95rem;
+      color: rgba(0, 0, 0, 0.6);
+      line-height: 1.75;
+    }
+
+    /* ===== FEATURES / WHY US ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.3rem;
+      padding: 2rem;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 10px;
+      transition: all 0.4s ease;
+    }
+    .section.alt .feature-item { background: #faf9f6; }
+    .feature-item:hover {
+      border-color: rgba(184, 146, 58, 0.3);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+      transform: translateY(-4px);
+    }
+    .feature-icon {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: rgba(184, 146, 58, 0.1);
+      color: #b8923a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.4s ease;
+    }
+    .feature-item:hover .feature-icon {
+      background: #b8923a;
+      color: #fff;
+    }
+    .feature-icon svg { width: 24px; height: 24px; stroke-width: 1.8; }
+    .feature-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f0f0f;
+      margin-bottom: 0.5rem;
+    }
+    .feature-content p {
+      font-size: 0.92rem;
+      color: rgba(0, 0, 0, 0.6);
+      line-height: 1.7;
+    }
+
+    /* ===== PROCESS ===== */
+    .process-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .process-step {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 3rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+      align-items: start;
+      transition: all 0.4s ease;
+    }
+    .process-step:first-child { border-top: 1px solid rgba(0, 0, 0, 0.07); }
+    .process-step:hover {
+      padding-left: 1rem;
+      background: linear-gradient(90deg, rgba(184,146,58,0.03), transparent 70%);
+    }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: rgba(184, 146, 58, 0.35);
+      line-height: 1;
+      transition: color 0.4s ease;
+    }
+    .process-step:hover .step-num { color: #b8923a; }
+    .step-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0f0f0f;
+      margin-bottom: 0.6rem;
+    }
+    .step-content p {
+      font-size: 0.98rem;
+      color: rgba(0, 0, 0, 0.6);
+      line-height: 1.75;
+      max-width: 640px;
+    }
+
+    /* ===== COVERAGE STRIP ===== */
+    .coverage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .coverage-card {
+      text-align: center;
+      padding: 2.2rem 1.5rem;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 10px;
+      transition: all 0.4s ease;
+    }
+    .coverage-card:hover {
+      border-color: rgba(184, 146, 58, 0.3);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    }
+    .coverage-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #b8923a;
+      margin-bottom: 0.4rem;
+    }
+    .coverage-card p {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(0, 0, 0, 0.55);
+      font-weight: 600;
+    }
+
+    /* ===== CTA STRIP ===== */
+    .cta-strip {
+      position: relative;
+      padding: 6rem 6vw;
+      background: #0f0f0f;
+      color: #ffffff;
+      overflow: hidden;
+      isolation: isolate;
+      text-align: center;
+    }
+    .cta-strip::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: 50%;
+      transform: translateX(-50%);
+      width: 80vw; height: 80vw;
+      background: radial-gradient(circle, rgba(184, 146, 58, 0.12) 0%, transparent 55%);
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .cta-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-strip h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .cta-strip h2 .gold {
+      background: linear-gradient(135deg, #d4b45a, #f0d98a, #b8923a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+    .cta-strip p {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1.1rem 2.6rem;
+      background: #b8923a;
+      color: #0f0f0f;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+    .cta-btn:hover {
+      background: #d4b45a;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(184, 146, 58, 0.35);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .intro-grid { gap: 3rem; }
+      .services-grid { gap: 1.5rem; }
+      .coverage-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .page-hero { min-height: 60vh; padding: 8rem 5vw 5rem; }
+      .section { padding: 6rem 5vw; }
+      .intro-grid { grid-template-columns: 1fr; gap: 4rem; }
+      .intro-visuals { padding-left: 0; max-width: 500px; margin: 0 auto; }
+      .intro-badge { left: 0; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .process-step { grid-template-columns: 80px 1fr; gap: 1.5rem; }
+      .step-num { font-size: 2.4rem; }
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .coverage-grid { grid-template-columns: 1fr 1fr; }
+      .process-step { grid-template-columns: 1fr; gap: 0.8rem; padding: 2rem 0; }
+      .cta-strip { padding: 4.5rem 5vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR PLACEHOLDER ===== -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-hero-eyebrow">
+        <span class="dot"></span>
+        <span class="tag">Azerbaijan · Cab Services</span>
+      </div>
+      <h1 class="page-hero-title">
+        Seamless Rides.<br>
+        <span class="gold">Across Azerbaijan.</span>
+      </h1>
+      <p class="page-hero-sub">
+        AL-WAREEN's cab services in Azerbaijan — reliable, comfortable and punctual passenger transport 
+        for business, leisure and everything in between.
+      </p>
+      <div class="breadcrumb">
+        <a href="../../../index.html">Home</a>
+        <span>›</span>
+        <a href="../../../countries.html">Countries</a>
+        <span>›</span>
+        <a href="../../../countries.html#azerbaijan">Azerbaijan</a>
+        <span>›</span>
+        <span>Cab Services</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTRO / OVERVIEW ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="intro-grid">
+
+        <!-- Content -->
+        <div class="page-reveal">
+          <div class="section-eyebrow">
+            <span class="dot"></span>
+            <span class="tag">Overview</span>
+          </div>
+          <h2 class="intro-title">
+            Your Journey,<br>
+            <span class="gold">Our Priority.</span>
+          </h2>
+          <p class="intro-desc">
+            Azerbaijan sits at the crossroads of East and West — and so does the movement of its people. 
+            AL-WAREEN's cab services are built on a simple promise: premium vehicles, professional drivers, 
+            and a booking experience that respects your time.
+          </p>
+          <p class="intro-desc">
+            From daily commutes in Baku to airport transfers at Heydar Aliyev International and regional 
+            travel to Ganja, we deliver a ride that feels less like transport and more like hospitality on wheels.
+          </p>
+
+          <ul class="intro-points">
+            <li><span class="check-icon">✓</span> Professional, vetted and courteous drivers</li>
+            <li><span class="check-icon">✓</span> Clean, well-maintained vehicles</li>
+            <li><span class="check-icon">✓</span> On-time pickups, every single time</li>
+            <li><span class="check-icon">✓</span> Transparent pricing — no surprises</li>
+          </ul>
+        </div>
+
+        <!-- Visuals -->
+        <div class="intro-visuals page-reveal">
+          <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=85" 
+               alt="Cab Services in Azerbaijan" class="intro-img-main">
+          <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=85" 
+               alt="Professional Driver" class="intro-img-sub">
+          <div class="intro-frame"></div>
+          <div class="intro-badge">
+            <h3>24/7</h3>
+            <p>Availability</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="section alt">
+    <div class="container">
+      <div class="section-header page-reveal">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span class="tag">What We Offer</span>
+        </div>
+        <h2 class="section-title">
+          Cab Services<br>
+          <span class="gold">Built for Azerbaijan.</span>
+        </h2>
+        <p class="section-sub">
+          Whether it's a quick city ride or a full-day corporate booking, we have a service designed for it.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card page-reveal">
+          <span class="service-num">01</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 17h14M5 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm18 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/>
+              <path d="M3 17V9l2-5h14l2 5v8"/>
+            </svg>
+          </div>
+          <h3>City Rides</h3>
+          <p>Quick, comfortable point-to-point rides across Baku, Ganja, Sumqayit and other major cities — on demand or pre-booked.</p>
+        </div>
+
+        <div class="service-card page-reveal">
+          <span class="service-num">02</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+            </svg>
+          </div>
+          <h3>Airport Transfers</h3>
+          <p>Stress-free pickups and drop-offs at Heydar Aliyev International and other airports — with flight tracking and meet-and-greet.</p>
+        </div>
+
+        <div class="service-card page-reveal">
+          <span class="service-num">03</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2"/>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </div>
+          <h3>Corporate Travel</h3>
+          <p>Dedicated account management, monthly billing and priority booking for businesses that need reliable daily transport.</p>
+        </div>
+
+        <div class="service-card page-reveal">
+          <span class="service-num">04</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3>Hourly & Full-Day Hire</h3>
+          <p>Keep a car and driver at your disposal for meetings, events or full-day itineraries — flexible and hassle-free.</p>
+        </div>
+
+        <div class="service-card page-reveal">
+          <span class="service-num">05</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>Group & Event Transport</h3>
+          <p>Coordinated multi-vehicle transport for weddings, conferences and large groups — managed end to end.</p>
+        </div>
+
+        <div class="service-card page-reveal">
+          <span class="service-num">06</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>VIP & Executive Rides</h3>
+          <p>Luxury vehicles, discreet chauffeurs and premium amenities for executives, dignitaries and special occasions.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY US / FEATURES ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header page-reveal">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span class="tag">Why AL-WAREEN</span>
+        </div>
+        <h2 class="section-title">
+          More Than<br>
+          <span class="gold">Just a Ride.</span>
+        </h2>
+        <p class="section-sub">
+          Every detail is designed to make your journey safer, smoother and more comfortable.
+        </p>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feature-item page-reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <div class="feature-content">
+            <h3>Safety First</h3>
+            <p>All vehicles are regularly inspected and drivers are thoroughly vetted, trained and licensed.</p>
+          </div>
+        </div>
+
+        <div class="feature-item page-reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="feature-content">
+            <h3>On-Time Guarantee</h3>
+            <p>We respect your schedule. Our dispatch system and live tracking ensure pickups happen exactly when promised.</p>
+          </div>
+        </div>
+
+        <div class="feature-item page-reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <div class="feature-content">
+            <h3>Transparent Pricing</h3>
+            <p>Clear, upfront fares with no hidden charges. What you're quoted is what you pay — every time.</p>
+          </div>
+        </div>
+
+        <div class="feature-item page-reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="feature-content">
+            <h3>Professional Drivers</h3>
+            <p>Courteous, well-presented and knowledgeable — our drivers are the face of the AL-WAREEN experience.</p>
+          </div>
+        </div>
+
+        <div class="feature-item page-reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+          </div>
+          <div class="feature-content">
+            <h3>Easy Booking</h3>
+            <p>Book by phone, WhatsApp or email — or set up a recurring corporate account for regular travel.</p>
+          </div>
+        </div>
+
+        <div class="feature-item page-reveal">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div class="feature-content">
+            <h3>Nationwide Coverage</h3>
+            <p>From major cities to regional routes, our network covers key destinations across Azerbaijan.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section class="section alt">
+    <div class="container">
+      <div class="section-header page-reveal">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span class="tag">How It Works</span>
+        </div>
+        <h2 class="section-title">
+          Booking a Ride<br>
+          <span class="gold">in 4 Steps.</span>
+        </h2>
+        <p class="section-sub">
+          Simple, fast and built around your schedule — from first request to final drop-off.
+        </p>
+      </div>
+
+      <div class="process-list">
+        <div class="process-step page-reveal">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Request Your Ride</h3>
+            <p>Call, WhatsApp or email us with your pickup location, destination and preferred time. For corporate clients, book through your dedicated account manager.</p>
+          </div>
+        </div>
+
+        <div class="process-step page-reveal">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>Confirm & Get Quote</h3>
+            <p>We confirm availability and share a clear, upfront price — no hidden fees, no surprises. You approve, we proceed.</p>
+          </div>
+        </div>
+
+        <div class="process-step page-reveal">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Driver Assigned</h3>
+            <p>You receive your driver's details and vehicle information ahead of time, so you know exactly who to expect and when.</p>
+          </div>
+        </div>
+
+        <div class="process-step page-reveal">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>Enjoy Your Journey</h3>
+            <p>Sit back, relax and arrive on time. After your ride, our team is available for feedback, future bookings or account support.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COVERAGE ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header page-reveal">
+        <div class="section-eyebrow">
+          <span class="dot"></span>
+          <span class="tag">Coverage</span>
+        </div>
+        <h2 class="section-title">
+          Where We<br>
+          <span class="gold">Operate.</span>
+        </h2>
+        <p class="section-sub">
+          Serving major cities and key routes across Azerbaijan — with more locations added regularly.
+        </p>
+      </div>
+
+      <div class="coverage-grid">
+        <div class="coverage-card page-reveal">
+          <h4>Baku</h4>
+          <p>Capital Region</p>
+        </div>
+        <div class="coverage-card page-reveal">
+          <h4>Ganja</h4>
+          <p>Western Region</p>
+        </div>
+        <div class="coverage-card page-reveal">
+          <h4>Sumqayit</h4>
+          <p>Absheron</p>
+        </div>
+        <div class="coverage-card page-reveal">
+          <h4>Lankaran</h4>
+          <p>Southern Region</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA STRIP ===== -->
+  <section class="cta-strip">
+    <div class="cta-inner page-reveal">
+      <h2>
+        Ready to Ride<br>
+        <span class="gold">with AL-WAREEN?</span>
+      </h2>
+      <p>
+        Book your next cab in Azerbaijan — or talk to our team about corporate accounts, 
+        airport transfers and custom transport solutions.
+      </p>
+      <a href="../../../contact.html" class="cta-btn">Book a Ride <span>↗</span></a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER PLACEHOLDER ===== -->
+  <div id="footer-placeholder"></div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="../../../navbar.js"></script>
+  <script src="../../../footer.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Page Reveal Observer
+      const revealEls = document.querySelectorAll('.page-reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+      revealEls.forEach((el, i) => {
+        el.style.transitionDelay = `${(i % 3) * 0.1}s`;
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
