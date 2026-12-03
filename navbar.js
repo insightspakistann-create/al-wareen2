@@ -30,13 +30,14 @@ document.addEventListener("DOMContentLoaded", function () {
         display: flex;
         align-items: center;
         text-decoration: none;
+        flex-shrink: 0;
       }
 
       .nav-logo img {
         height: 80px;
         width: auto;
         object-fit: contain;
-        transition: transform 0.3s ease;
+        transition: transform 0.3s ease, height 0.3s ease;
         display: block;
       }
 
@@ -54,6 +55,8 @@ document.addEventListener("DOMContentLoaded", function () {
         align-items: center;
         gap: 2.5rem;
         list-style: none;
+        margin: 0;
+        padding: 0;
       }
 
       .nav-links > li {
@@ -74,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
         display: inline-block;
       }
 
-      .nav-links a::after {
+      .nav-links > li > a::after {
         content: '';
         position: absolute;
         bottom: 0;
@@ -85,18 +88,13 @@ document.addEventListener("DOMContentLoaded", function () {
         transition: width 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
       }
 
-      .nav-links a:hover {
+      .nav-links > li > a:hover,
+      .nav-links > li > a.active {
         color: #b8923a;
       }
 
-      .nav-links a:hover::after {
-        width: 100%;
-      }
-
-      .nav-links a.active {
-        color: #b8923a;
-      }
-      .nav-links a.active::after {
+      .nav-links > li > a:hover::after,
+      .nav-links > li > a.active::after {
         width: 100%;
       }
 
@@ -156,7 +154,7 @@ document.addEventListener("DOMContentLoaded", function () {
         letter-spacing: 0.12em;
         text-transform: uppercase;
         color: #b8923a;
-        margin-bottom: 0.9rem;
+        margin: 0 0 0.9rem;
         padding-bottom: 0.5rem;
         border-bottom: 1px solid rgba(184, 146, 58, 0.2);
         white-space: nowrap;
@@ -244,6 +242,8 @@ document.addEventListener("DOMContentLoaded", function () {
         gap: 5px;
         z-index: 1001;
         padding: 0.5rem;
+        background: transparent;
+        border: none;
       }
 
       .mobile-menu-btn span {
@@ -252,6 +252,7 @@ document.addEventListener("DOMContentLoaded", function () {
         background: #0f0f0f;
         transition: all 0.3s ease;
         border-radius: 2px;
+        display: block;
       }
 
       .mobile-menu-btn.active span:nth-child(1) {
@@ -273,37 +274,70 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       @media (max-width: 900px) {
+        .navbar {
+          padding: 0.9rem 5vw;
+        }
+
         .nav-links {
           position: fixed;
           top: 0;
           right: -100%;
           width: 100%;
-          height: 100vh;
+          height: 100dvh; /* better than 100vh on mobile browsers */
           background: #ffffff;
           flex-direction: column;
           justify-content: flex-start;
-          padding: 6rem 2rem 2rem;
-          align-items: center;
-          gap: 1.5rem;
-          transition: right 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
+          padding: 6rem 2rem 3rem;
+          align-items: stretch; /* full-width rows look better */
+          gap: 0;
+          transition: right 0.45s cubic-bezier(0.2, 0.9, 0.4, 1);
           box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1);
           z-index: 1000;
           overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
         }
 
         .nav-links.active {
           right: 0;
         }
 
-        .nav-links a {
-          font-size: 1.1rem;
-          letter-spacing: 0.1em;
+        .nav-links > li {
+          width: 100%;
+          border-bottom: 1px solid rgba(15, 15, 15, 0.06);
+        }
+
+        .nav-links > li > a {
+          display: block;
+          width: 100%;
+          font-size: 1rem;
+          letter-spacing: 0.08em;
+          padding: 1rem 0;
+          color: #0f0f0f;
+        }
+
+        .nav-links > li > a::after {
+          display: none; /* underline doesn't make sense in mobile list */
         }
 
         /* Mobile dropdown - expandable */
         .nav-dropdown {
           width: 100%;
-          text-align: center;
+          text-align: left;
+        }
+
+        .nav-dropdown > a {
+          justify-content: space-between; /* chevron pushed right */
+          width: 100%;
+        }
+
+        /* Disable hover behavior on touch devices */
+        .nav-dropdown:hover > a .chevron {
+          transform: none;
+        }
+        .nav-dropdown:hover .dropdown-menu {
+          opacity: 0;
+          visibility: hidden;
+          transform: none;
         }
 
         .dropdown-menu {
@@ -316,20 +350,23 @@ document.addEventListener("DOMContentLoaded", function () {
           background: transparent;
           display: none;
           grid-template-columns: 1fr;
-          gap: 1rem;
-          padding: 1rem 0 0;
+          gap: 0.75rem;
+          padding: 0 0 1rem;
           min-width: auto;
           width: 100%;
-          max-height: 55vh;
-          overflow-y: auto;
+          max-height: none;
+          overflow: visible;
         }
 
+        /* Only open when .open class is present */
         .nav-dropdown.open .dropdown-menu {
           display: grid;
+          opacity: 1;
+          visibility: visible;
         }
 
-        .nav-dropdown:hover .dropdown-menu {
-          transform: none;
+        .nav-dropdown.open > a .chevron {
+          transform: rotate(180deg);
         }
 
         .dropdown-col {
@@ -339,10 +376,20 @@ document.addEventListener("DOMContentLoaded", function () {
           padding: 0.9rem 1.2rem;
         }
 
+        .dropdown-col h4 {
+          white-space: normal; /* allow wrap on small screens */
+          margin-bottom: 0.6rem;
+        }
+
         .dropdown-col ul {
-          flex-direction: row;
-          flex-wrap: wrap;
-          gap: 0.4rem 1.2rem;
+          flex-direction: column; /* vertical list reads better on mobile */
+          flex-wrap: nowrap;
+          gap: 0.4rem;
+        }
+
+        .dropdown-col ul li a {
+          padding: 0.45rem 0;
+          font-size: 0.85rem;
         }
 
         .nav-btn {
@@ -354,13 +401,20 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         .navbar.scrolled {
-          padding: 0.8rem 5vw;
+          padding: 0.7rem 5vw;
         }
       }
 
       @media (max-width: 480px) {
-        .navbar { padding: 1rem 5vw; }
-        .nav-logo img { height: 35px; }
+        .navbar { padding: 0.9rem 4vw; }
+        .nav-logo img { height: 40px; }
+        .navbar.scrolled .nav-logo img { height: 32px; }
+        .nav-links { padding: 5.5rem 1.2rem 2rem; }
+      }
+
+      /* Prevent body scroll when mobile menu is open */
+      body.nav-open {
+        overflow: hidden;
       }
     </style>
 
@@ -428,120 +482,122 @@ document.addEventListener("DOMContentLoaded", function () {
         <span>Get in Touch</span>
       </a>
 
-      <div class="mobile-menu-btn" id="mobileMenuBtn">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
-      </div>
+      </button>
     </header>
   `;
 
-  // Inject Navbar into placeholder
   const placeholder = document.getElementById('navbar-placeholder');
-  if (placeholder) {
-    placeholder.innerHTML = navbarHTML;
+  if (!placeholder) return;
 
-    const navbar = document.getElementById('navbar');
-    const mobileBtn = document.getElementById('mobileMenuBtn');
-    const navLinks = document.getElementById('navLinks');
-    const dropdown = document.getElementById('countriesDropdown');
-    const dropdownToggle = dropdown.querySelector('> a');
+  placeholder.innerHTML = navbarHTML;
 
-    // ===== ACTIVE LINK HANDLING =====
-    // Get current page path (strip query string and hash)
-    function getCurrentPath() {
-      let path = window.location.pathname;
-      // Remove trailing slash except for root
-      if (path.length > 1 && path.endsWith('/')) {
-        path = path.slice(0, -1);
-      }
-      // Handle root as home
-      if (path === '' || path === '/') {
-        return 'home';
-      }
-      // Get the last segment (filename or folder)
-      const segments = path.split('/').filter(Boolean);
-      const last = segments[segments.length - 1] || '';
-      return last.toLowerCase();
-    }
+  const navbar = document.getElementById('navbar');
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const navLinks = document.getElementById('navLinks');
+  const dropdown = document.getElementById('countriesDropdown');
+  // FIX: valid selector — direct child anchor
+  const dropdownToggle = dropdown.querySelector(':scope > a');
 
-    // Determine which nav item is active
-    function setActiveNav() {
-      const current = getCurrentPath();
-      const path = window.location.pathname.toLowerCase(); // ✅ FIX: define path
-      const allNavLinks = document.querySelectorAll('.nav-links > li > a');
+  // ===== HELPERS =====
+  const isMobile = () => window.innerWidth <= 900;
 
-      // Remove existing active from all
-      allNavLinks.forEach(l => l.classList.remove('active'));
-
-      // Map current page to nav item
-      let activeNav = null;
-
-      if (current === 'home' || current === 'index.html' || current === '') {
-        activeNav = 'home';
-      } else if (current === 'about.html' || current === 'about') {
-        activeNav = 'about';
-      } else if (current === 'why-us.html' || current === 'why-us') {
-        activeNav = 'why-us';
-      } else if (current === 'contact.html' || current === 'contact') {
-        activeNav = 'contact';
-      } else if (
-        current === 'countries.html' || current === 'countries' ||
-        path.includes('/countries/') ||
-        current === 'real-estate.html' || current === 'cab.html' ||
-        current === 'hospitality.html' || current === 'tax.html'
-      ) {
-        activeNav = 'countries';
-      }
-
-      // Apply active class
-      if (activeNav) {
-        const target = document.querySelector(`.nav-links > li > a[data-nav="${activeNav}"]`);
-        if (target) target.classList.add('active');
-      }
-    }
-
-    // Run on load
-    setActiveNav();
-
-    // Scroll Effect
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-    });
-
-    // Mobile Menu Toggle
-    mobileBtn.addEventListener('click', () => {
-      mobileBtn.classList.toggle('active');
-      navLinks.classList.toggle('active');
-      document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
-    });
-
-    // Toggle countries dropdown on mobile (click instead of hover)
-    dropdownToggle.addEventListener('click', (e) => {
-      if (window.innerWidth <= 900) {
-        e.preventDefault();
-        dropdown.classList.toggle('open');
-      }
-    });
-
-    // Close Menu on Link Click
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileBtn.classList.remove('active');
-        navLinks.classList.remove('active');
-        document.body.style.overflow = '';
-      });
-    });
-
-    // Close mobile dropdown when clicking outside
-    document.addEventListener('click', (e) => {
-      if (window.innerWidth <= 900 && !dropdown.contains(e.target)) {
-        dropdown.classList.remove('open');
-      }
-    });
+  function closeMobileMenu() {
+    mobileBtn.classList.remove('active');
+    mobileBtn.setAttribute('aria-expanded', 'false');
+    navLinks.classList.remove('active');
+    document.body.classList.remove('nav-open');
+    dropdown.classList.remove('open');
   }
+
+  // ===== ACTIVE LINK HANDLING =====
+  function setActiveNav() {
+    const path = window.location.pathname.toLowerCase();
+    const segments = path.split('/').filter(Boolean);
+    let last = segments.length ? segments[segments.length - 1] : '';
+
+    // Strip .html so /about.html === /about
+    last = last.replace(/\.html$/, '');
+
+    const allTopLinks = document.querySelectorAll('.nav-links > li > a');
+    allTopLinks.forEach(l => l.classList.remove('active'));
+
+    let activeNav = null;
+
+    if (!last || last === 'index' || last === 'home') {
+      activeNav = 'home';
+    } else if (last === 'about') {
+      activeNav = 'about';
+    } else if (last === 'why-us') {
+      activeNav = 'why-us';
+    } else if (last === 'contact') {
+      activeNav = 'contact';
+    } else if (
+      last === 'countries' ||
+      path.includes('/countries/') ||
+      ['real-estate', 'cab', 'hospitality', 'tax'].includes(last)
+    ) {
+      activeNav = 'countries';
+    }
+
+    if (activeNav) {
+      const target = document.querySelector(`.nav-links > li > a[data-nav="${activeNav}"]`);
+      if (target) target.classList.add('active');
+    }
+  }
+
+  setActiveNav();
+
+  // ===== SCROLL EFFECT =====
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  // ===== MOBILE MENU TOGGLE =====
+  mobileBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('active');
+    mobileBtn.classList.toggle('active', open);
+    mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('nav-open', open);
+    if (!open) dropdown.classList.remove('open'); // reset dropdown when closing
+  });
+
+  // ===== DROPDOWN TOGGLE (MOBILE ONLY) =====
+  dropdownToggle.addEventListener('click', (e) => {
+    if (isMobile()) {
+      e.preventDefault();
+      e.stopPropagation(); // don't let the global link-close handler fire
+      dropdown.classList.toggle('open');
+    }
+  });
+
+  // ===== CLOSE MENU ON LINK CLICK (but NOT on the Countries toggle) =====
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      // Skip the dropdown parent toggle
+      if (link === dropdownToggle && isMobile()) return;
+      // Skip if user clicked a link inside the dropdown on mobile — menu should close after navigating
+      closeMobileMenu();
+    });
+  });
+
+  // ===== CLOSE DROPDOWN ON OUTSIDE CLICK (mobile) =====
+  document.addEventListener('click', (e) => {
+    if (isMobile() && !dropdown.contains(e.target)) {
+      dropdown.classList.remove('open');
+    }
+  });
+
+  // ===== RESET ON RESIZE =====
+  let lastIsMobile = isMobile();
+  window.addEventListener('resize', () => {
+    const nowMobile = isMobile();
+    if (nowMobile !== lastIsMobile) {
+      closeMobileMenu();
+      lastIsMobile = nowMobile;
+    }
+  });
 });
